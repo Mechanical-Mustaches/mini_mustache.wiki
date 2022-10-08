@@ -60,3 +60,8 @@ wally is our wheels agent [...]
     
    * ```python
         wally.stop() # wally will stop both his motors
+
+
+* ### **_All inherited Agent Methods_**()
+
+   * Please see: [insert link to Agency when it's created]
