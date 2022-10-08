@@ -10,6 +10,7 @@ wally is our wheels agent [...]
     * _**name:**_ string used as identifier
     * _**lefty:**_  mm.Motor object see ([insert link to motor when created!!!!])
     * _**righty:**_  mm.Motor object see ([insert link to motor when created!!!!])
+    * _**example:**_
 
 ## Methods
 * ### **_drive_**(speed: _float_, turn: _float_)
