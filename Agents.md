@@ -34,7 +34,7 @@ wally is our wheels agent [...]
                 'inverted': True
                 }
 
-        # make the wally object
+        # make the Wheels object
         wally = wheels.Wheels(name='wally', lefty=lefty_dict, righty=righty_dict)
         
 ## Methods
