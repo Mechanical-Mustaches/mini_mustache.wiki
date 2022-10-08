@@ -43,7 +43,7 @@ wally is our wheels agent [...]
    * Arcade drive takes two arguments. speed and turn, both are floats and should be decimal numbers between -1 and 1.
     
    * ```python
-            wally.drive(1, -.1) # wally will drive forward at full speed and turn 10% to the left
+        wally.drive(1, -.1) # wally will drive forward at full speed and turn 10% to the left
 
 
 * ### **_tankdrive_**(left: _float_, right: _float_)
@@ -51,7 +51,7 @@ wally is our wheels agent [...]
    * Tank drive takes two arguments. left and right, both are floats and should be decimal numbers between -1 and 1.
     
    * ```python
-            wally.tankdrive(.5, -.75) # wally will drive left wheel forward at 50% speed and right wheel 75% in reverse
+        wally.tankdrive(.5, -.75) # wally will drive left wheel forward at 50% speed and right wheel 75% in reverse
 
 
 * ### **_stop_**()
@@ -59,4 +59,4 @@ wally is our wheels agent [...]
    * Stop takes no arguments
     
    * ```python
-            wally.stop() # wally will stop both his motors
+        wally.stop() # wally will stop both his motors
