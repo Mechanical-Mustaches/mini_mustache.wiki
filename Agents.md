@@ -8,8 +8,8 @@ wally is our wheels agent [...]
 
 * ### **_class agents.Wheels_**(name: _str_, lefty: _dict[str, any]_, righty: _dict[str, any]_)
     * _**name:**_ string used as identifier
-    * _**lefty:**_  mm.Motor object see ([insert link to motor when created!!!!])
-    * _**righty:**_  mm.Motor object see ([insert link to motor when created!!!!])
+    * _**lefty:**_  dictionary used to set up mm.Motor object see ([insert link to motor when created!!!!])
+    * _**righty:**_  dictionary used to set up mm.Motor object see ([insert link to motor when created!!!!])
 
    * ```python
         # example setup
