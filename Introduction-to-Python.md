@@ -7,7 +7,7 @@ False   class   return  is      finally
 True    if      for     lambda  continue
 None    def     from    while   nonlocal
 and     del     global  not     yield
-as      elif    try     or
+as      elif    try     or      await
 assert  else    import  pass
 break   except  in      raise
 ```
@@ -834,3 +834,209 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     >>> banana  
     {'a'}
 ```
+
+***
+
+# If, Elif, Else
+* In programming, you may want to branch the flow of your program 
+* if statements are used heavily in all types of programming
+* simplified examples
+  * if `a button is pressed` _then_ `turn on a motor`
+  * if `a shirt is on the floor` _then_ `put it in the hamper`
+
+## if
+
+```python 
+    # repl example 
+    >>> if 81 > 22:
+    ...     True
+    ...
+    True                    
+```
+* note that this is the same as just typing `>>> 81 > 22`
+* but we can return other things too
+```python 
+    # repl example 
+    >>> if 81 > 22:
+    ...     'mustache'
+    'mustache'
+    >>> if 81 > 22:    # we can also evaluate expressions in the return
+    ...     81 + 22
+    ...
+    103         
+```
+## else
+
+* we can also do something else if the expression evaluates False
+```python 
+    # repl example 
+    >>> if 81 < 22:
+    ...     8122
+    ... else:
+    ...     'mustache'
+    ...
+    'mustache'                    
+```
+## pass
+* what if there are times we want to do nothing? we can pass
+```python 
+    # repl example 
+    >>> if 81 > 22:
+    ...     pass
+    ... else:
+    ...     'mustache'
+    ...
+    >>>   # the empty repl prompt is just to show what nothing happened                    
+```
+* a cleaner way to write the expression above would be to reverse the logic
+```python 
+    # repl example 
+    >>> if not 81 > 22:
+    ...     'mustache'
+    ...
+    >>>   # the empty repl prompt is just to show what nothing happened
+    >>>   # else is not required                    
+```
+
+## elif
+* there are times we want to check for multiple things
+```python 
+    # repl example 
+    >>> x = 81
+    >>> y = 22
+    >>> if x < y:       # this is False
+    ...     'mustache'
+    ... elif x == y:    # this is False, we continue on until we find a True
+    ...     'mechanical'
+    ... elif x > y:     # this is True
+    ...     8122
+    ... else:
+    ...     'mecanical mustache'
+    8122
+```
+
+## shorthand if
+* sometimes you can put multiple things on a single line
+```python 
+    # repl example 
+    >>> if 81 > 22: 'mustache' 
+    'mustache'
+```
+* you will find programmers like different things
+* I personally do not like to see lines like this, I find it hard to read when surrounded by other code
+
+## shorthand if ... else
+* sometimes it's cleaner to have an if else statement on one line
+* simplified example
+  * `do this` if `expression is True` else `do that`
+```python 
+    # repl example 
+    >>> 'mustache' if 81 > 22 else 8122
+    'mustache'
+```
+* I do like structuring code this way
+
+# Functions
+* functions are blocks of code that are only executed when called
+* functions are incredibly useful for:
+  * keeping code readable and clean
+  * making code dynamic, so you don't have to rewrite the same code many ways
+
+## components of a function
+* the syntax goes as follows:
+  * `def` tell python a function is coming
+  * `name` just like variables functions have names
+  * `()` tell python what arguments may be sent (if any)
+  * `:` then a colon just like we do for _if_ statements
+  * `def` `name` `(args)` `:`
+  
+## let's make some functions
+
+### function with no arguments
+```python 
+    # program example 
+    def mustache():  # define a function named mustache 
+        return 'mustache'  # when executed return (give back to the caller) 'mustache'
+```
+```python 
+    # repl example 
+    >>> mustache  # reference the function but do not call it
+    <function mustache at 0x00000283C6FE2CB0>  # we see there is a function at some memory address
+    >>> # let's call the function now by adding parenthesis
+    >>> mustache()  
+    'mustache'
+```
+
+#### A word on Typing
+* while python does not care if we declare datatypes when creating functions, we as programmers should care, not only to make code more readable for other programmers, but also for ourselves
+* Let's rewrite the function from above _with_ typing
+```python 
+    # program example 
+    def mustache() -> str:  # declare that this function will return a string 
+        return 'mustache' 
+```
+
+### function with a single argument
+```python 
+    # program example
+    # function named add2  
+    # takes one integer argument named x 
+    # also returns an integer 
+    def adds2(x: int) -> int:   
+        y = x + 2  # create variable y with value x + 2
+        return y   # return y to the caller
+```
+```python 
+    # repl example 
+    >>> adds2(2)        # call adds2 and pass in 2 as argument
+    4                   # 4 is returned
+    >>> adds2(4 + 2)    # we can also put expressions into function calls
+    8
+    >>> adds2(adds2(2)) # we can also put functions into function calls
+    6 
+```
+#### A word on choosing good variable names
+* choosing good names is an art, and it takes time get good at it
+* sometimes some things don't or should not have a name
+* x is fine for such a short function, but variables like y can make things crowded in larger functions
+* don't feel the need to write short code. In the end readability is most important!
+* the previous function could also be written as:
+```python 
+    # program example
+    def adds2(x: int) -> int:
+        return x + 2   # return result
+```
+
+### function with two arguments
+```python 
+    # program example
+    # function named adds
+    # takes two arguments that can be of any datatype 
+    # also returns anything
+    def adds2(x: any, y: any) -> any:   
+        return x + y   # return result
+```
+```python 
+    # repl example 
+    >>> adds(2, 2)             # call adds and pass in two 2s
+    4                   
+    >>> adds(81, .22)          # call adds and pass in an int and a float
+    81.22
+    >>> adds('mu', 'stache')   # call adds and pass in 2 strings
+    'mustache' 
+    >>> adds([8, 1], [2, 2])   # create 2 lists and pass them in directly
+    [8, 1, 2, 2]
+    >>> adds(str(81), str(22)) # turn 2 ints into strings and pass them in directly
+    '8122'
+```
+
+
+
+
+
+
+
+
+
+
+
