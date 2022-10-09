@@ -1,4 +1,4 @@
-# Language elements
+# Python Syntax
 
 ## Reserved words
 These words are used by python itself and should not be used as variable names
@@ -34,23 +34,22 @@ if x == True:
 
 # this is bad and will not work
 if x == True:
-mustache()  # we mustache that you properly indent
+mustache()  # python mustache that you properly indent
 ```
 
 
-Pass
+## Pass
 
 pass is a null operation — when it is executed, nothing happens. It is useful as a placeholder when a statement is required syntactically, but no code needs to be executed. Most finished code will not use pass for anything.
-
 
 ```python
 if True:
     pass
 else:
-    do_something
+    mustache()
+```
 
-
-Numbers
+## Numbers
 
 You can use numbers in Python, and perform computations on them.
 
