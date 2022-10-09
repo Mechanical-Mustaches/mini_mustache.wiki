@@ -104,7 +104,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     ```
 ## Text Types
 * strings are letters and other characters, like words and sentences
-* syntax: str
+* syntax: `str`
 * strings are denoted by double quotes " or single quotes '
 * please note '\' is an escape charactor and will treat the following charactor differently depending on its value
 * example `'\n'` is the newline operator, when python sees it, it will act like pressing the Enter key 
@@ -519,7 +519,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
 ```python 
     # repl example 
     >>> banana = list('banana')
-    >>> team
+    >>> banana
     ['b', 'a', 'n', 'a', 'n', 'a']
     >>> banana.remove('n')  # remove the first 'n'
     >>> banana
@@ -577,11 +577,73 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     >>> team_copy
     [8, 1, 2, 2]
     >>> team_copy.append('mustache')  # append new item
-    >>> team_copy  # this seems as it should
-    [8, 1, 2, 2, 'mustache']
+    >>> team_copy  
+    [8, 1, 2, 2, 'mustache']  # this seems as it should
     >>> team
     [8, 1, 2, 2]  # all is right with the world!
 ```
+***
+### Tuples
+* syntax: `tuple`
+* tuples are very much like lists
+* tuples are immutable, which means once they are created they cannot be changed
+* tuples are ordered, and items are retrieved by index
+* tuples can contain any data type or data structure
+* tuples can contain multiple items with the same value
+
+#### tuple creation
+
+```python 
+    # repl example 
+    >>> team = (8, 1, 2, 2)  # create a new list with 4 values
+    >>> team
+    (8, 1, 2, 2)
+    >>> team[0]  # access items by index number, starting with 0
+    8
+    >>> team[1]  # return the second value
+    1
+    >>> team_name = tuple("mustache")  # tuple list from string
+    ('m', 'u', 's', 't', 'a', 'c', 'h', 'e')
+    >>> team_name[0]  # return first value
+    'm'
+    >>> team_name[-1]  # return the last value
+    'e'
+    >>> team_name[2:]  # return all values from third to last item
+    ('s', 't', 'a', 'c', 'h', 'e')  # note this is also a tuple
+```
+
+#### Methods
+* There are many methods available to lists, we will just go over the main ones here
+    * index
+    * count
+
+##### tuple.index
+* index will return the index of the first item in a tuple
+* returns `-1` if item not in tuple
+```python 
+    # repl example 
+    >>> banana = tuple('banana')
+    >>> banana
+    ('b', 'a', 'n', 'a', 'n', 'a')
+    >>> banana.index('n')  # find the first 'n'
+    2
+    >>> banana.index('z')  # there is no 'z' in banana
+    -1
+```
+
+##### tuple.count
+* count will return the number of times an items appears in a tuple
+```python 
+    # repl example 
+    >>> banana = tuple('banana')
+    >>> banana
+    ('b', 'a', 'n', 'a', 'n', 'a')
+    >>> banana.count('n')  # there are 2 'n' in banana
+    2
+    >>> banana.index('z')  # there is no 'z' in banana
+    0
+```
+
 ***
 ### Dictionaries
 * syntax: `dict`
@@ -625,7 +687,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
       * please try all these on your own!
 
 ##### dict.get
-* get will return item based on key argument
+* get method will return item based on key argument
 ```python 
     # repl example 
     >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
@@ -635,4 +697,140 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     'mechanical mustaches'
 ```
 
+##### dict.update
+* update method will add one dict to another
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> to_add = {'type': 'FIRST Robotics', 'best team': True}  # make second dict
+    >>> to_add
+    {'type': 'FIRST Robotics', 'best team': True}
+    >>> team.update(to_add)
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft', 'type': 'FIRST Robotics', 'best team': True}
+```
 
+##### dict.keys
+* keys method will return a list like object with all the keys
+* keys method is mostly used for iterating through a dict
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team.keys()
+    dict_keys(['name', 'number', 'school'])
+    >>> list(team.keys())  # make an actual list out of keys
+    ['name', 'number', 'school']
+```
+
+##### dict.values
+* values method will return a list like object with all the values
+* values method is mostly used for iterating through a dict
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team.values()
+    dict_values(['mechanical mustaches', 8122, 'Taft'])
+    >>> list(team.values())  # make an actual list out of values
+    ['mechanical mustaches', 8122, 'Taft']
+```
+
+##### dict.items
+* items method will return a list like object containing tuples of key value pairs
+* items method is mostly used for iterating through a dict
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team.items()
+    dict_items([('name', 'mechanical mustaches'), ('number', 8122), ('school', 'Taft')])
+    >>> list(team.items())  # make an actual list out of items
+    [('name', 'mechanical mustaches'), ('number', 8122), ('school', 'Taft')]
+```
+
+##### dict.pop
+* pop method will return a value based on it's key and remove the key value pair at the same time
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team.pop('name')  # pop item with key 'name'
+    'mechanical mustaches'
+    >>> team  
+    {'number': 8122, 'school': 'Taft'}  # note that 'name' has been removed from the dict
+```
+***
+### sets
+* syntax: `set`
+* sets are very much like lists
+* items in sets are immutable, which means once they are created they cannot be changed
+* sets are **not** ordered
+* you cannot get items by index of sets
+* you can add and remove items from a list
+* sets can only include `int`, `float`, `str` or other hashable types
+
+#### set creation
+
+```python 
+    # repl example 
+    >>> banana = list('banana')  # lets first create a list
+    >>> banana
+    ['b', 'a', 'n', 'a', 'n', 'a']
+    >>> banana_set = set(banana)  # create set from banana
+    {'b', 'n', 'a'}  # note all duplicates have been removed
+```
+
+#### Methods
+* There are many methods available to lists, we will just go over the main ones here
+    * add
+    * pop
+      * clear: empties a set
+      * copy: return copy of set
+      * difference: return a set of items that are **not** contained in both sets
+      * intersection: return a set of only items that are in **both** sets
+      * discard: will remove item from set, does not care if item is in set
+      * remove: will remove item from set, will raise error if item is not in set
+      * update: add one set to another (just like dict.update)
+      * there are many more but will not be listed here
+      * please try all these on your own!
+
+##### set.add
+* add method will add a new item to set (much like list.append)
+* if item is already in set, set will remain unchanged
+```python 
+    # repl example 
+    >>> banana = set(list('banana'))  # note how you can nest functions
+    >>> banana
+    {'b', 'n', 'a'}
+    >>> banana.add('8122')  # add 8122 to set
+    >>> banana
+    {'b', 'n', 8122, 'a'}   # note how there is no order
+    >>> banana.add('n')
+    >>> banana  
+    {'b', 'n', 8122, 'a'}   # set remains unchanged
+```
+
+##### set.pop
+* pop will remove the first item
+* remember sets have no order you do not get to choose what item is popped
+* pop takes no arguments
+```python 
+    # repl example 
+    >>> banana = set(list('banana'))  # note how you can nest functions
+    >>> banana
+    {'b', 'n', 'a'}
+    >>> banana.pop()  # pop first item
+    'b'               # first item is returned
+    >>> banana
+    {'n', 'a'}
+    >>> banana.pop()
+    'n'
+    >>> banana  
+    {'a'}
+```
