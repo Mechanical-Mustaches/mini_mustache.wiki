@@ -16,7 +16,7 @@ break   except  in      raise
 Comments are not functional and do not do anything. They are intended to be human readable things that help others understand what the code is doing. Comments should be indented at the same level as surrounding code
 
 ```python
-# This is a comment. It starts with a '#' character
+# This is a comment. It starts with a '#' character and will be ignored by python
 ```
 
 
@@ -39,6 +39,8 @@ mustache()  # python mustache that you properly indent
 In the above code we only want to mustache() _if_ x _is_ True.
 
 You can see that in the first example mustache is _inside_ the _if_ statement.
+
+***
 
 # Data Types
 Python has a number of different data types that all have different meanings and are used in different ways.
@@ -102,21 +104,150 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 * strings are letters and other characters, like words and sentences
 * syntax: str
 * strings are denoted by double quotes " or single quotes '
-* please note '\' is an escape charector and will treat the following charactor differently depending on its value
+* please note '\' is an escape charactor and will treat the following charactor differently depending on its value
 * example '\n' is the newline operator, when python sees it, it will act like pressing the Enter key 
    ```python 
     # repl example 
     >>> 'mechanical'
     'mechanical'
     >>> "mustache"
-    False
+    'mustache'
     >>> # you can see that \n is evaluated differently than the other charactors
     >>> print("mechanical\nmustache")   
     mechanical
     mustache
-    >>> type(True) # ask python to return the data type
-    <class 'bool'>
+    >>> type("mustache") # ask python to return the data type
+    <class 'str'>
     ```
+***
+
+# Variables
+* Python allows you to use names to reference any data type.
+* variables are created with the assignment operator '='
+* names can can have numbers but must have start with a letter
+
+   ```python 
+    # repl example 
+    >>> team = 8122  # create variable with name mustache and value 8122
+    >>> team
+    8122
+    >>> mechanical_mustache = team # create variable with name m and value of mustache
+    >>> mechanical_mustache
+    8122
+    # create a variable with name mm and value of string mechanical mustache
+    >>> mm = 'mechanical mustache' 
+    >>> mm
+    'mechanical mustache'
+    ```
+***
+# Python Operators
+* Python has a number of different operator types.
+  * arithmetic
+  * comparison
+  * logical
+  * identity
+  * membership
+
+## Arithmetic
+* mathematical operators used mostly with numeric data types
+  * addition: +
+  * subtraction: -
+  * multiplication: *
+  * division: /
+  * floor division: //
+  * modulus: %
+  * exponentiation: **
+
+
+### addition
+* syntax: +
+* addition may also be used to join strings
+
+   ```python 
+    # repl example 
+    >>> 1 + 1  # add two ints 
+    2
+    >>> 81 + .22  # add an int and a float
+    81.22
+    >>> 'mu' + 'stache'  # add two strings
+    'mustache' 
+    ```
+### subtraction
+* syntax: -
+   ```python 
+    # repl example 
+    >>> 8144 - 22  # subtract two ints 
+    8122
+    >>> 85 - 3.78  # subtract an int from a float
+    81.22
+    ```
+### multiplication
+* syntax: *
+   ```python 
+    # repl example 
+    >>> 4061 * 2  # multiply two ints 
+    8122
+    >>> 25 * 2.0  # multiply an int and a float
+    50.0
+    >>> type(25 * 2.0)  # note that an expression can be evaluated in place
+    <class 'float'>  # note that the return value is of type float
+    ```
+
+### division
+* syntax: /
+   ```python 
+    # repl example 
+    >>> 50 / 2  # divide two ints 
+    25.0
+    >>> type(25 * 2.0) # note that the return value is of type float
+    <class 'float'>  
+    >>> 25 / 2.0  # divide an int by a float
+    12.5
+    ```
+### floor division
+* syntax: //
+* floor division will divide and leave no remainder
+* floor division will **always round down** 
+   ```python 
+    # repl example 
+    >>> 50 // 2  # floor divide two ints 
+    25
+    >>> type(25 * 2.0) # note that the return value is of type int
+    <class 'int'>  
+    >>> 25 // 2.0  # floor divide an int by a float
+    12.0
+    >>> type(25 * 2.0) # note that the return value is of type float
+    <class 'float'>  
+    ```
+### modulus
+* syntax: %
+* modulo operator will divide and leave only the remainder
+* modulo is often shortened to mod
+
+   ```python 
+    # repl example 
+    >>> 81 % 2  # mod two ints 
+    1
+    >>> 22 % 2  # note that mod 2 is a good way to check if an int is even 
+    0
+    >>> 81 % 22
+    15
+    ```
+### exponentiation
+* syntax: **
+* raises one number to the power of another
+* 2 ** 2 is the same as 2²
+
+   ```python 
+    # repl example 
+    >>> 2 ** 2  # mod two ints 
+    4
+    >>> 4 ** 0.5  # use 1/2 to make square root
+    2
+    >>> 81 ** 22
+    969773729787523602876821942164080815560161
+    ```
+
 
 
 ## Pass
