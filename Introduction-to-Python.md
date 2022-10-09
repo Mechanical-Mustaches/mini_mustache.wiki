@@ -1,35 +1,65 @@
-### Language elements
-## Comments
+# Language elements
 
+## Reserved words
+These words are used by python itself and should not be used as variable names
+```python
+False   class   return  is      finally
+True    if      for     lambda  continue
+None    def     from    while   nonlocal
+and     del     global  not     yield
+as      elif    try     or
+assert  else    import  pass
+break   except  in      raise
+````
+
+## Comments
 Comments are not functional and do not do anything. They are intended to be human readable things that help others understand what the code is doing. Comments should be indented at the same level as surrounding code
 
+```python
 # This is a comment. It starts with a '#' character
+```
+
 
 ## Indentation
 
-All code should be indented in multiples of 4 spaces. Tab characters should be avoided. Anytime you see a : character at the end of a line, the next line(s) should have another level of indentation. This is a visual indicator to show that the following lines are part of a block of code associated with the previous line. For example:
+While other languages use indentation for readability. All code should be indented in multiples of 4 spaces. 
+Anytime you see a : character at the end of a line, the next line(s) should have another level of indentation. This is a visual indicator to show that the following lines are part of a block of code associated with the previous line. 
 
+For example:
+
+```python
 # this is good
 if x == True:
-    do_something()
+    mustache()
 
 # this is bad and will not work
 if x == True:
-do_something()
+mustache()  # we mustache that you properly indent
+```
+
 
 Pass
 
 pass is a null operation — when it is executed, nothing happens. It is useful as a placeholder when a statement is required syntactically, but no code needs to be executed. Most finished code will not use pass for anything.
 
-`if False:`
-    `pass`
+
+```python
+if True:
+    pass
+else:
+    do_something
+
 
 Numbers
 
 You can use numbers in Python, and perform computations on them.
 
-# A number
-1
+
+````python
+# input a number
+>>> 1
+1  
+
 
 # Multiplying two numbers
 `2*2`
