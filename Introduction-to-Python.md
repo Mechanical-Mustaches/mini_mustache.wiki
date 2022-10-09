@@ -10,13 +10,13 @@ and     del     global  not     yield
 as      elif    try     or
 assert  else    import  pass
 break   except  in      raise
-````
+```
 
 ## Comments
-Comments are not functional and do not do anything. They are intended to be human readable things that help others understand what the code is doing. Comments should be indented at the same level as surrounding code
+Comments are not functional and do not do anything. They are intended to be human-readable things that help others understand what the code is doing.
 
 ```python
-# This is a comment. It starts with a '#' character and will be ignored by python
+# This is a comment. anything after '#' character and will be ignored by python
 ```
 
 
@@ -36,9 +36,11 @@ if val == True:
 if val == True:
 mustache()  # python mustache that you properly indent
 ```
-In the above code we only want to mustache() _if_ x _is_ True.
+In the above code we only want to mustache() `if x is True`.
 
-You can see that in the first example mustache is _inside_ the _if_ statement.
+You can see that in the first example mustache is _inside_ the _if_ statement
+
+In the second it is not
 
 ***
 
@@ -46,10 +48,10 @@ You can see that in the first example mustache is _inside_ the _if_ statement.
 Python has a number of different data types that all have different meanings and are used in different ways.
 
 ## Numeric Types
-Python has 3 numeric data types: _int_, _float_, _complex_
+Python has 3 numeric data types: `int`, `float`, `complex`
 
 ### Integers
-* syntax: int
+* syntax: `int`
 * integers are whole numbers and are the counting type
 
    ```python 
@@ -61,7 +63,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### Floats
-* syntax: float
+* syntax: `float`
 * floats are decimal like numbers
 
    ```python 
@@ -73,7 +75,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### Complex
-* syntax: complex
+* syntax: `complex`
 * complex are complex numbers. In maths sqrt(-1) is usually denoted with i but in python uses j. see [https://wikipedia.org/wiki/Complex_number](https://wikipedia.org/wiki/Complex_number)
 
    ```python 
@@ -88,8 +90,8 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 
 * see: [https://wikipedia.org/wiki/Boolean_data_type](https://wikipedia.org/wiki/Boolean_data_type)
 
-* syntax: bool
-* booleans are True or False
+* syntax: `bool`
+* booleans are `True` or `False`
 
    ```python 
     # repl example 
@@ -105,7 +107,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 * syntax: str
 * strings are denoted by double quotes " or single quotes '
 * please note '\' is an escape charactor and will treat the following charactor differently depending on its value
-* example '\n' is the newline operator, when python sees it, it will act like pressing the Enter key 
+* example `'\n'` is the newline operator, when python sees it, it will act like pressing the Enter key 
    ```python 
     # repl example 
     >>> 'mechanical'
@@ -136,7 +138,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 
 # Variables
 * Python allows you to use names to reference any data type.
-* variables are created with the assignment operator '='
+* variables are created with the assignment operator `=`
 * names can can have numbers but must have start with a letter
 
    ```python 
@@ -163,17 +165,17 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 
 ## Arithmetic
 * mathematical operators used mostly with numeric data types
-  * [addition](https://github.com/Mechanical-Mustaches/mini_mustache/wiki/Introduction-to-Python#addition): +
-  * subtraction: -
-  * multiplication: *
-  * division: /
-  * floor division: //
-  * modulus: %
-  * exponentiation: **
+  * [addition](https://github.com/Mechanical-Mustaches/mini_mustache/wiki/Introduction-to-Python#addition): `+`
+  * subtraction: `-`
+  * multiplication: `*`
+  * division: `/`
+  * floor division: `//`
+  * modulus: `%`
+  * exponentiation: `**`
 
 
 ### addition
-* syntax: +
+* syntax: `+`
 * addition may also be used to join strings
 
    ```python 
@@ -186,7 +188,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     'mustache' 
     ```
 ### subtraction
-* syntax: -
+* syntax: `-`
    ```python 
     # repl example 
     >>> 8144 - 22  # subtract two ints 
@@ -195,7 +197,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     81.22
     ```
 ### multiplication
-* syntax: *
+* syntax: `*`
    ```python 
     # repl example 
     >>> 4061 * 2  # multiply two ints 
@@ -207,7 +209,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### division
-* syntax: /
+* syntax: `/`
    ```python 
     # repl example 
     >>> 50 / 2  # divide two ints 
@@ -218,7 +220,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     12.5
     ```
 ### floor division
-* syntax: //
+* syntax: `//`
 * floor division will divide and leave no remainder
 * floor division will **always round down** 
    ```python 
@@ -233,7 +235,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     <class 'float'>  
     ```
 ### modulus
-* syntax: %
+* syntax: `%`
 * modulo operator will divide and leave only the remainder
 * modulo is often shortened to mod
 
@@ -247,7 +249,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     15
     ```
 ### exponentiation
-* syntax: **
+* syntax: `**`
 * raises one number to the power of another
 * 2 ** 2 is the same as 2²
 
@@ -265,16 +267,16 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 ## Comparison
 * comparison operators will compare two items
 * comparison operators will always return a bool
-  * equal: ==
-  * not equal: !=
-  * greater than: >
-  * less than: <
-  * greater than or equal to: >=
-  * less than or equal to: <=
+  * equal: `==`
+  * not equal: `!=`
+  * greater than: `>`
+  * less than: `<`
+  * greater than or equal to: `>=`
+  * less than or equal to: `<=`
 
 
 ### equal
-* syntax: ==
+* syntax: `==`
 * are two items equal
 * may be used with many data types
 
@@ -294,7 +296,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### greater than
-* syntax: >
+* syntax: `>`
 * is the first item greater than the second
 * may be used with most number types
 
@@ -309,7 +311,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### less than
-* syntax: <
+* syntax: `<`
 * is the first item less than the second
 * may be used with most number types
 
@@ -323,7 +325,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     False
     ```
 ### greater than or equal to
-* syntax: >=
+* syntax: `>=`
 * is the first item greater or equal to than the second
 * may be used with most number types
 
@@ -337,7 +339,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     True
     ```
 ### less than or equal to
-* syntax: <=
+* syntax: `<=`
 * is the first item less than or equal to than the second
 * may be used with most number types
 
@@ -353,12 +355,12 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 ***
 ## Logical
 * logical operators will combine or modify multiple comparison operators
-  * and: and
-  * or: or
-  * not: not
+  * and: `and`
+  * or: `or`
+  * not: `not`
 
 ### and
-* syntax: and
+* syntax: `and`
 * do all comparisons evaluate as True? 
 
     ```python 
@@ -371,7 +373,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     True
     ```
 ### or
-* syntax: or
+* syntax: `or`
 * do any comparisons evaluate as True? 
 
     ```python 
@@ -385,7 +387,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     ```
 
 ### not
-* syntax: and
+* syntax: `not`
 * do all comparisons evaluate as True? 
 
     ```python 
@@ -397,3 +399,240 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     >>> not 81 > 22 or ('mustache' == "mustache" and 8122 == 8122) # False or (True and True) -> True
     True
     ```
+***  
+
+## Data Structures
+* there are four main data structures in python
+* data structures are useful for keeping many pieces of data organized
+  * lists: `list`
+  * dictionaries: `dict`
+  * tuples: `tuple`
+  * sets: `set`
+
+### Lists
+* syntax: `list`
+* lists are ordered, and items are retrieved by index
+* lists can contain any data type or data structure
+* lists can contain multiple items with the same value
+
+#### list creation
+
+```python 
+    # repl example 
+    >>> team = [8, 1, 2, 2]  # create a new list with 4 values
+    >>> team
+    [8, 1, 2, 2]
+    >>> team[0]  # access items by index number, starting with 0
+    8
+    >>> team[1]  # return the second value
+    1
+    >>> team_name = list("mustache")  # create list from string
+    ['m', 'u', 's', 't', 'a', 'c', 'h', 'e']
+    >>> team_name[0]  # return first value
+    'm'
+    >>> team_name[-1]  # return the last value
+    'e'
+    >>> team_name[2:]  # return all values from third to last item
+    ['s', 't', 'a', 'c', 'h', 'e']
+```
+
+#### Methods
+* There are many methods available to lists, we will just go over the main ones here
+    * append
+    * extend
+    * pop
+    * remove
+    * sort
+    * copy
+    * see also:
+      * clear: empties a list
+      * count: returns a 
+      * index: finds the item in a list and returns the index
+      * insert: adds an item at a specific index
+      * reverse: reverses items in a list
+      * please try all these on your own!
+
+##### list.append
+* append will add new items to the end of a list
+```python 
+    # repl example 
+    >>> team = [8, 1, 2, 2]  # create a new list with 4 values
+    >>> team
+    [8, 1, 2, 2]
+    >>> team.append(8122)  # append new item to end
+    >>> team
+    [8, 1, 2, 2, 8122]
+    >>> team.append("mustache")  # any data type can be put into a list
+    >>> team
+    [8, 1, 2, 2, 8122, 'mustache']
+    >>> team.append([8, 1, 2, 2]) # even another list can be in a list
+    >>> team
+    [8, 1, 2, 2, 8122, 'mustache', [8, 1, 2, 2]]
+```
+
+##### list.extend
+* extend is like append, but takes lists (_or any iterable_) as an argument and adds the whole thing
+```python 
+    # repl example 
+    >>> team = [8, 1, 2, 2]  # create a new list with 4 values
+    >>> team
+    [8, 1, 2, 2]
+    >>> team.extend(team)  # extend list with a copy of itself
+    >>> team
+    [8, 1, 2, 2, 8, 1, 2, 2]
+    >>> stache = list("mustache")  # any data type can be put into a list
+    >>> stache
+    ['m', 'u', 's', 't', 'a', 'c', 'h', 'e']
+    >>> mech = ['mechanical'] # a list can have a single item
+    >>> mech.extend(stache)
+    >>> mech
+    ['mechanical', 'm', 'u', 's', 't', 'a', 'c', 'h', 'e']
+```
+
+##### list.pop
+* pop will remove an item from a list and return its value
+* by default, it will return the last value
+```python 
+    # repl example 
+    >>> team = list('mustache')
+    >>> team
+    ['m', 'u', 's', 't', 'a', 'c', 'h', 'e']
+    >>> team.pop()  # pop last item from list
+    'e'   # note how the 'e' is returned
+    >>> team
+    ['m', 'u', 's', 't', 'a', 'c', 'h']  # note the 'e' is now gone
+    >>> popped = team.pop(1)  # pop the second value and store it in the variable popped
+    >>> popped
+    'u'
+    >>> team
+    ['m', 's', 't', 'a', 'c', 'h']
+    >>> team.pop(-2)  # pop the second to last item
+    'c'
+    >>> team
+    ['m', 's', 't', 'a', 'h']
+```
+
+##### list.remove
+* remove will remove an item from a list
+* this method does **not** use index, it uses its value instead
+* only the first instance will be removed
+```python 
+    # repl example 
+    >>> banana = list('banana')
+    >>> team
+    ['b', 'a', 'n', 'a', 'n', 'a']
+    >>> banana.remove('n')  # remove the first 'n'
+    >>> banana
+    ['b', 'a', 'a', 'n', 'a']
+    >>> banana.remove('n')  # remove the first 'n'
+    >>> banana
+    ['b', 'a', 'a', 'a']
+```
+
+##### list.sort
+* sort will sort items in a list
+* sort is an in place operation and does not return a new list
+* keyword arguments may be given
+```python 
+    # repl example 
+    >>> team = list('mustache')
+    >>> team
+    ['m', 'u', 's', 't', 'a', 'c', 'h', 'e']
+    >>> team.sort()  # sort the list
+    >>> team
+    ['a', 'c', 'e', 'h', 'm', 's', 't', 'u']
+    >>> team.sort(reverse=True)  # sort the list in reverse
+    >>> team
+    ['u', 't', 's', 'm', 'h', 'e', 'c', 'a']
+    >>> cool_stuff = ['mechanical', 'mustache', 'monkey', 'mo']  
+    >>> cool_stuff.sort(key=lambda k: k[-1]) # sort list by last item in each item
+    >>> cool_stuff
+    ['mustache', 'mechanical', 'mo', 'monkey']  # note how the last letters are sorted 'e', 'l', 'o', 'y'
+```
+
+##### list.copy
+* will retuen a copy of the list
+* if you program long enough forgetting to copy a list will cause a very hard to find bug
+* copying large lists is _expensive_ computationally, so there is a reason why it works like this
+
+```python 
+    # repl example 
+    >>> team = [8, 1, 2, 2]  # create a new list with 4 values
+    >>> team
+    [8, 1, 2, 2]
+    >>> team_copy = team  # make a bug
+    >>> team_copy
+    [8, 1, 2, 2]
+    >>> team_copy.append('mustache')  # append new item
+    >>> team_copy  # this seems as it should
+    [8, 1, 2, 2, 'mustache']
+    >>> team
+    [8, 1, 2, 2, 'mustache']  # that's not right!!!!
+    >>> team_copy = team  # this line only passed the reference NOT the list
+    >>> # lets try again with copy
+    >>> team = [8, 1, 2, 2]
+    >>> team
+    [8, 1, 2, 2]
+    >>> team_copy = team.copy()  # make a real copy
+    >>> team_copy
+    [8, 1, 2, 2]
+    >>> team_copy.append('mustache')  # append new item
+    >>> team_copy  # this seems as it should
+    [8, 1, 2, 2, 'mustache']
+    >>> team
+    [8, 1, 2, 2]  # all is right with the world!
+```
+***
+### Dictionaries
+* syntax: `dict`
+* dictionaries store values as `key: value` pairs
+* keys may be `int` or `str`
+* dictionaries may **not** can contain multiple keys with the same value
+* dictionaries may store any data type or structure
+* dictionaries may not always preserve order
+
+#### dictionary creation
+
+```python 
+    # repl example 
+    >>> team = {
+    ... 'name': 'mechanical mustaches',
+    ... 'number': 8122,
+    ... 'school': 'Taft'
+    ... }
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team['name']  # access items by key
+    'mechanical mustaches'
+    >>> team['number']  # note how we are looking with a string (the same data type as the key)
+    8122
+    >>> team['mascot'] = 'monkey'  # add a new item to existing dictionary
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft', 'mascot': 'monkey'}
+```
+
+#### Methods
+* There are many methods available to lists, we will just go over the main ones here
+    * get
+    * update
+    * keys
+    * values
+    * items
+    * pop
+    * see also:
+      * clear: empties a dict
+      * copy: returns a copy of dict (just like list)
+      * please try all these on your own!
+
+##### dict.get
+* get will return item based on key argument
+```python 
+    # repl example 
+    >>> team = {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team
+    {'name': 'mechanical mustaches', 'number': 8122, 'school': 'Taft'}
+    >>> team.get('name')  # access items by key, same as team['name']
+    'mechanical mustaches'
+```
+
+
