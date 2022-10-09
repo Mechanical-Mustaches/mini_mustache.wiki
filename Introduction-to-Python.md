@@ -29,13 +29,94 @@ For example:
 
 ```python
 # this is good
-if x == True:
+if val == True:
     mustache()
 
-# this is bad and will not work
-if x == True:
+# this is not good and will not work
+if val == True:
 mustache()  # python mustache that you properly indent
 ```
+In the above code we only want to mustache() _if_ x _is_ True.
+
+You can see that in the first example mustache is _inside_ the _if_ statement.
+
+# Data Types
+Python has a number of different data types that all have different meanings and are used in different ways.
+
+## Numeric Types
+Python has 3 numeric data types: _int_, _float_, _complex_
+
+### Integers
+* syntax: int
+* integers are whole numbers and are the counting type
+
+   ```python 
+    # repl example 
+    >>> 8122
+    8122
+    >>> type(8122) # ask python to return the data type
+    <class 'int'>
+    ```
+
+### Floats
+* syntax: float
+* floats are decimal like numbers
+
+   ```python 
+    # repl example 
+    >>> 81.22
+    81.22
+    >>> type(81.22) # ask python to return the data type
+    <class 'float'>
+    ```
+
+### Complex
+* syntax: complex
+* complex are complex numbers. In maths sqrt(-1) is usually denoted with i but in python uses j. see [https://wikipedia.org/wiki/Complex_number](https://wikipedia.org/wiki/Complex_number)
+
+   ```python 
+    # repl example 
+    >>> 8122j
+    8122j
+    >>> type(8122j) # ask python to return the data type
+    <class 'complex'>
+    ```
+## Boolean Types
+* Boolean types are a data type that has two possible answers, True and False
+
+* see: [https://wikipedia.org/wiki/Boolean_data_type](https://wikipedia.org/wiki/Boolean_data_type)
+
+* syntax: bool
+* booleans are True or False
+
+   ```python 
+    # repl example 
+    >>> True
+    True
+    >>> False
+    False
+    >>> type(True) # ask python to return the data type
+    <class 'bool'>
+    ```
+## Text Types
+* strings are letters and other characters, like words and sentences
+* syntax: str
+* strings are denoted by double quotes " or single quotes '
+* please note '\' is an escape charector and will treat the following charactor differently depending on its value
+* example '\n' is the newline operator, when python sees it, it will act like pressing the Enter key 
+   ```python 
+    # repl example 
+    >>> 'mechanical'
+    'mechanical'
+    >>> "mustache"
+    False
+    >>> # you can see that \n is evaluated differently than the other charactors
+    >>> print("mechanical\nmustache")   
+    mechanical
+    mustache
+    >>> type(True) # ask python to return the data type
+    <class 'bool'>
+    ```
 
 
 ## Pass
