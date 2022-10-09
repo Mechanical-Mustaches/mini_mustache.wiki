@@ -150,7 +150,7 @@ Python has 3 numeric data types: _int_, _float_, _complex_
 
 ## Arithmetic
 * mathematical operators used mostly with numeric data types
-  * addition: +
+  * [addition](https://github.com/Mechanical-Mustaches/mini_mustache/wiki/Introduction-to-Python#addition): +
   * subtraction: -
   * multiplication: *
   * division: /
@@ -247,8 +247,93 @@ Python has 3 numeric data types: _int_, _float_, _complex_
     >>> 81 ** 22
     969773729787523602876821942164080815560161
     ```
+## Comparison
+* comparison operators will compare two items and return a bool
+  * equal: ==
+  * not equal: !=
+  * greater than: >
+  * less than: <
+  * greater than or equal to: >=
+  * less than or equal to: <=
 
 
+### equal
+* syntax: ==
+* are two items equal
+* may be used with many data types
+
+   ```python 
+    # repl example 
+    >>> 8122 == 8122  
+    True
+    >>> 81 == 22
+    False
+    >>> 'mustache' == "mustache"  # note that quote type does not matter
+    True
+    >>> 10 == 5 + 5  # note expressions can be evaluated in place
+    True
+    >>> best_team_num = 8122  # create a variable
+    >>> 8122 == best_team_num
+    True  # it is True isn't it :)
+    ```
+
+### greater than
+* syntax: >
+* is the first item greater than the second
+* may be used with most number types
+
+   ```python 
+    # repl example 
+    >>> 8122 > 8122  
+    False
+    >>> 81 > 22
+    True
+    >>> 10 > 5 + 5  # note expressions can be evaluated in place
+    False
+    ```
+
+### less than
+* syntax: <
+* is the first item less than the second
+* may be used with most number types
+
+   ```python 
+    # repl example 
+    >>> 8122 < 8122  
+    False
+    >>> 81 < 22
+    False
+    >>> 10 < 5 + 5  # note expressions can be evaluated in place
+    False
+    ```
+### greater than or equal to
+* syntax: >
+* is the first item greater or equal to than the second
+* may be used with most number types
+
+   ```python 
+    # repl example 
+    >>> 8122 >= 8122  
+    True
+    >>> 81 >= 22
+    True
+    >>> 10 >= 5 + 5  # note expressions can be evaluated in place
+    True
+    ```
+### less than or equal to
+* syntax: <
+* is the first item less than or equal to than the second
+* may be used with most number types
+
+   ```python 
+    # repl example 
+    >>> 8122 <= 8122  
+    True
+    >>> 81 <= 22
+    False
+    >>> 10 <= 5 + 5  # note expressions can be evaluated in place
+    True
+    ```
 
 ## Pass
 
