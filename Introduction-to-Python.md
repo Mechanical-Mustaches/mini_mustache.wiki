@@ -76,7 +76,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
 
 ### Complex
 * syntax: `complex`
-* complex are complex numbers. In maths sqrt(-1) is usually denoted with i but in python uses j. see [https://wikipedia.org/wiki/Complex_number](https://wikipedia.org/wiki/Complex_number)
+* complex are complex numbers. In maths, sqrt(-1) is usually denoted with i but in python uses j. see [https://wikipedia.org/wiki/Complex_number](https://wikipedia.org/wiki/Complex_number)
 
    ```python 
     # repl example 
@@ -106,7 +106,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
 * strings are letters and other characters, like words and sentences
 * syntax: `str`
 * strings are denoted by double quotes " or single quotes '
-* please note '\' is an escape charactor and will treat the following charactor differently depending on its value
+* please note '\' is an escape character and will treat the following character differently depending on its value
 * example `'\n'` is the newline operator, when python sees it, it will act like pressing the Enter key 
    ```python 
     # repl example 
@@ -114,7 +114,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     'mechanical'
     >>> "mustache"
     'mustache'
-    >>> # you can see that \n is evaluated differently than the other charactors
+    >>> # you can see that \n is evaluated differently than the other characters
     >>> print("mechanical\nmustache")   
     mechanical
     mustache 
@@ -125,7 +125,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     # note you cannot make a multiline string in repl but you can in regular code
     multi_line = '''this is a multi
     line string
-    a newline charector is automatically placed at every new line'''
+    a newline character is automatically placed at every new line'''
     ```
     ```python 
     # if code from above was executed
@@ -551,7 +551,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
 ```
 
 ##### list.copy
-* will retuen a copy of the list
+* will return a copy of the list
 * if you program long enough forgetting to copy a list will cause a very hard to find bug
 * copying large lists is _expensive_ computationally, so there is a reason why it works like this
 
@@ -911,7 +911,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     ... elif x > y:     # this is True
     ...     8122
     ... else:
-    ...     'mecanical mustache'
+    ...     'mechanical mustache'
     8122
 ```
 
