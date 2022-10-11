@@ -214,7 +214,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     # repl example 
     >>> 50 / 2  # divide two ints 
     25.0
-    >>> type(25 * 2.0) # note that the return value is of type float
+    >>> type(25 / 2) # note that the return value is of type float
     <class 'float'>  
     >>> 25 / 2.0  # divide an int by a float
     12.5
