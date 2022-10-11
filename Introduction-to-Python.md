@@ -766,7 +766,7 @@ Python has 3 numeric data types: `int`, `float`, `complex`
     {'number': 8122, 'school': 'Taft'}  # note that 'name' has been removed from the dict
 ```
 ***
-### sets
+### Sets
 * syntax: `set`
 * sets are very much like lists
 * items in sets are immutable, which means once they are created they cannot be changed
