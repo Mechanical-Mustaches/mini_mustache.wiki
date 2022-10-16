@@ -1,24 +1,24 @@
 # Variables and Basic Math
 
-### ***Note each code block assumes all previous functions and variables have been created***
+### Note each code block assumes all previous functions and variables have been created
 
 
 
-* send a 1 and python returns a 1
+#### send a 1 and python returns a 1
 ```python 
 # repl example 
 >>> 1
 1
 ```
 
-* add 1 and 1
+#### add 1 and 1
 ```python 
 # repl example 
 >>> 1 + 1
 2
 ```
 
-* create a some named variables
+#### create a some named variables
 ```python 
 # repl example 
 >>> one = 1
@@ -29,18 +29,18 @@
 2
 ```
 
-* use variables with math
+#### use variables with math
 ```python 
 # repl example 
 >>> one + two
 3
->>> one * two
+>>> one #### two
 2
->>> two * two
+>>> two #### two
 4
 ```
 
-* use variables and math together
+#### use variables and math together
 ```python 
 # repl example 
 >>> one + 4
@@ -49,7 +49,7 @@
 11.0
 ```
 
-* when sent an expression the result will be returned
+#### when sent an expression the result will be returned
 ```python 
 # repl example 
 >>> one == 1 
@@ -66,7 +66,7 @@ False
 True
 ```
 
-* combine math and comparisons
+#### combine math and comparisons
 ```python 
 # repl example 
 >>> two == 1 + 1 
@@ -77,8 +77,8 @@ True
 False
 ```
 
-* make a function that adds two elements
-* return means to give back to caller, in this case it is repl
+#### make a function that adds two elements
+#### return means to give back to caller, in this case it is repl
 ```python 
 # repl example 
 >>> def adds(x, y):
@@ -97,7 +97,7 @@ False
 4
 ```
 
-* mix function calls and comparisons
+#### mix function calls and comparisons
 ```python 
 # repl example 
 >>> adds(1,1) < 4
@@ -108,7 +108,7 @@ True
 False 
 ```
 
-* compare in a function
+#### compare in a function
 ```python 
 # repl example 
 >>> def greater_than(x, y)
@@ -121,8 +121,8 @@ True
 False
 ```
 
-* create a function that checks if a number is even
-* it will return a string
+#### create a function that checks if a number is even
+#### it will return a string
 ```python 
 # repl example 
 >>> def is_even(number)
@@ -138,7 +138,7 @@ False
 'odd'
 ```
 
-* meet our agents
+#### meet our agents
 ```python 
 # repl example 
 >>> wally
@@ -147,7 +147,7 @@ ring ring hello this is wally, who's there
 ring ring hello this is nemo, who's there
 ```
 
-* get variables from agents
+#### get variables from agents
 ```python 
 # repl example
 >>> wally.name
