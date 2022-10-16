@@ -1,8 +1,8 @@
-# Variables and Basic Math
+
 
 ### Note each code block assumes all previous functions and variables have been created
 
-
+## Variables and Basic Math
 
 #### send a 1 and python returns a 1
 ```python 
@@ -49,6 +49,8 @@
 11.0
 ```
 
+## Comparisons
+
 #### when sent an expression the result will be returned
 ```python 
 # repl example 
@@ -77,6 +79,8 @@ True
 False
 ```
 
+
+## Functions 
 #### make a function that adds two elements
 #### return means to give back to caller, in this case it is repl
 ```python 
@@ -137,6 +141,7 @@ False
 >>> is_even(adds(one + two))
 'odd'
 ```
+## Meet the agents
 
 #### meet our agents
 ```python 
