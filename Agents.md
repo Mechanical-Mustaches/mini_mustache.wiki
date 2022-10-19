@@ -11,7 +11,7 @@ wally is our wheels agent [...]
     * _**lefty:**_  dictionary used to set up mm.Motor object see ([insert link to motor when created!!!!])
     * _**righty:**_  dictionary used to set up mm.Motor object see ([insert link to motor when created!!!!])
 
-   * ```python
+  ```python
         # example setup
 
         from agents import wheels
@@ -42,26 +42,27 @@ wally is our wheels agent [...]
 
    * Arcade drive takes two arguments. speed and turn, both are floats and should be decimal numbers between -1 and 1.
     
-   * ```python
-        wally.drive(1, -.1) # wally will drive forward at full speed and turn 10% to the left
+    ```python
+    wally.drive(1, -.1) # wally will drive forward at full speed and turn 10% to the left
+    ```
 
 
 * ### **_tankdrive_**(left: _float_, right: _float_)
 
    * Tank drive takes two arguments. left and right, both are floats and should be decimal numbers between -1 and 1.
     
-   * ```python
-        wally.tankdrive(.5, -.75) # wally will drive left wheel forward at 50% speed and right wheel 75% in reverse
-
-
+    ```python
+    wally.tankdrive(.5, -.75) # wally will drive left wheel forward at 50% speed and right wheel 75% in reverse
+    ```
+  
 * ### **_stop_**()
 
    * Stop takes no arguments
     
-   * ```python
-        wally.stop() # wally will stop both his motors
-
-
+    ```python
+    wally.stop() # wally will stop both his motors
+    ```
+  
 * ### **_All inherited Agent Methods_**()
 
    * Please see: [insert link to Agency when it's created]
