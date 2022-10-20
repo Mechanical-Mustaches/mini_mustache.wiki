@@ -41,7 +41,7 @@ Design Patterns used:
   * This pattern is mostly exposed in our CEO class's object m and is how we unify the experience between Micropython and RobotPy
 * [Servant Design Pattern](https://en.wikipedia.org/wiki/Design_pattern_Servant):
     > Defines an object used to offer some functionality to a group of classes without defining that functionality in each of them. A Servant is a class whose instance provides methods that take care of a desired service.
-    * Mechanical Mustache Framework offers the use of helper objects, most notibly
+    * Mechanical Mustache Framework offers the use of helper objects, most notably
 
 ## The Agent's Manifesto
 ### 1) An agent is in charge of their own destiny
@@ -63,14 +63,85 @@ The word Agent reflects the concept of [Agency (philosophy)](https://en.wikipedi
     * Sometimes these interactions are desired
       * in that case make a method on the receiving agent, so they may ask nicely
 3. All agents must report to m!
+    * Inheriting from mm.Agent is the signing of a contract to m
+    * Agents must have check and report methods
+      * these methods come standard
+    * Agents must have name and state variable
+      * name is required as it's the name that shows on the dashboard and the name by which m will store
+      * state variable comes standard
+    * Agents must offer ```self``` upon creation to m
 
+# Agent's Internals
 
+## Creating an Agent
 
+### Importing mm.Agent and the constructor
+```python
+# import the mechanical mustache framework and give it a shorter name 
+import mechanical_mustache as mm
 
+class GenericAgent(mm.Agent):  # create a class and inherit from Agent
+    
+    def __init__(self, name: str):  # all agents are required to have a name and should be a string
+        super().__init__(name):  # set up the mm.Agent class, name argument is required
+        
+        # there is no need if you want to make a state, but we will just to show
+        # state doesn't necessarily need to be sleeping, this will be the agent's state at boot time
+        self.state = 'sleeping'
+```
 
+### check()
+* check method is called every 20ms while robot is in teleopPeriodic
+* m will be calling this function
+* variable and function names are important, think about the nouns and verbs used
+```python
+    def check(self):  # check method may NOT take arguments
+        # usually start with checking internal state  
+        if self.state == verb:
+            # to keep things clear we have adopted a 
+            # verb -> verbing convention to keep things consistent 
+            self.verbing() 
+            # if an agent has inputs or outputs, create them here
+            self.input = mm.input()
+            self.output = mm.output()
 
+    # it is more code, but it is cleaner to have an entry point to begin verbing
+    def verb(self):
+        self.state = verbing  # set the state to verb
+        # we may also wish to call the new state's method
+        # if we do not, it will be called in 20ms
+        self.verbing()
+    
+    def verbing(self):  # typically verbing methods will take no arguments  
+        # while verbing we may wish to check some inputs
+        # a common input will be driver (the controller)
+        if driver.verb_noun():
+            self.output.set(self.noun)
+```
 
+### report()
+* report method will be used to fill data for the dashboards
+* method is called by m
+```python
+    def report(): # this method may not take arguments
+        # by default this method will just return the state
+        # it may be overridden if desired
+        return self.state
+```
 
-
-
-sd
+### init methods
+* when m changes the state of the robot, init methods will be called on all agents
+```python
+    # if you wish to override these functions please do so
+    def disabledInit(self):  # method called when m changes robot state to disabled
+        pass # pass means do nothing
+    
+    def teleopInit(self):  # method called when m changes robot state to teleop
+        pass
+    
+    def autonomousInit(self):  # method called when m changes robot state to autonomous
+        pass
+    
+    def testInit(self):  # method called when m changes robot state to test
+        pass
+```
