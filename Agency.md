@@ -26,6 +26,8 @@ The agent design pattern combines elements from the:
 * [State pattern](https://en.wikipedia.org/wiki/State_pattern):
   > The state pattern allows an object to alter its behavior when its internal state changes.
   * Every Agent has an internal state. The Agent's state dictates different strategies it may take in response to inputs or other Agent's states.
+    * Timer
+    * Auto
 
 
 #### Mechanical Mustache Framework
