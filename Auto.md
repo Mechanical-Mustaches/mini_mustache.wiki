@@ -69,7 +69,7 @@ lambda: timmy.wait(2)
 >>> # upon completion m will return robot to 'disabled'
 ```
 
-## timmy = mm.Timer()
+# timmy = mm.Timer()
 
 * timmy the timer helps auto routines wait for periods of time
 
