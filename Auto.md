@@ -5,7 +5,7 @@
 ## auto = mm.Auto()
 
 * Mechanical Mustache's Auto module allows the creation of *playlists* that can run asynchronously 
-* Auto modules are used in 'autonomnous' mode
+* Auto modules are used in 'autonomous' mode
 * Auto modules can be used inside agents as well for many purposes
   * eg. ```turn on motor for 5 seconds```
   * or ```turn on motor until an encoder reaches a threshold```
@@ -13,7 +13,7 @@
 ## Constructor
 
 
-### _class agents.Wheels_(*, name: _str_='archie')
+### _class mm.Auto_(*, name: _str_='archie')
 * This constructor will take keywords ONLY
 * _OPTIONAL_ _name:_ string used as identifier
   * name is optional, if no name is given, name will be 'archie'
@@ -21,10 +21,10 @@
 
 ## Methods
 
-### run(book: _list[lambda]_ , loop: _bool_=_False_, mode: _str_='auto', start: bool=True)
+### run(book: _list[lambda]_ , *, loop: _bool_=_False_, mode: _str_='auto', start: bool=True)
 * Book: is the list of lambda functions that makes up the routine
 * _OPTIONAL start:_ if no keyword is given,  will be True
-  * if True: fisrt command will be executed immediately
+  * if True: first command will be executed immediately
   * if not, execution will wait until first check() is called
 * _OPTIONAL loop:_ if no keyword is given, loop will be False
   * if loop is True, when routine completes the last item it will start again from the top 
@@ -37,167 +37,96 @@
 * takes no arguments
 * is called by owner Agent or CEO
 
-  ```python
 
-    # example setup
-    import mechanical_mustache as mm
-  
-    # Auto modules are never used outside of Agent or CEO class
-    # this example assumes this is an auto routine
+## Repl Example 
 
-    # create dictionary to set up left motor
-    lefty_dict = {
-            'f_pin': 12,
-            'r_pin': 26,
-            'freq': 20000,
-            'name': 'lefty',
-            'inverted': True
-            }
-        
-    # create dictionary to set up right motor
-    righty_dict = {
-            'f_pin': 25,
-            'r_pin': 33,
-            'freq': 20000,
-            'name': 'righty',
-            'inverted': True
-            }
+```python
+>>> # repl example
 
-    # make the Wheels object
-    import agend
-    wally = wheels.Wheels(name='wally', lefty=lefty_dict, righty=righty_dict)
-        
-## Methods
-* ### _drive_(speed: _float_, turn: _float_)
+>>> # create colors for nemo
+>>> red = (10,0,0)
+>>> green = (0,10,0)
+>>> blue = (0,10,0)
+>>> pink = (10,0,4)
 
-   * Arcade drive takes two arguments. speed and turn, both are floats and should be decimal numbers between -1 and 1.
-    
-   ```python 
-    # repl example 
-    >>> wally.drive(1, -.1) # wally will drive forward at full speed and turn 10% to the left
-    ```
+>>> # create Timer object
+>>> timmy = mm.Timer()
 
+>>> # create a list to execute
+>>> blinky = [
+lambda: nemo.fill(*red),     # fill with red color, 8 means tuple passed as individual arguments
+lambda: timmy.wait(2),       # use Timer object to wait for 2 seconds
+lambda: nemo.fill(*green),
+lambda: timmy.wait(2),
+lambda: nemo.fill(*pink),
+lambda: timmy.wait(2),
+lambda: nemo.fill(*blue),
+lambda: timmy.wait(2)
+]
 
-* ### _tankdrive_(left: _float_, right: _float_)
+>>> # have m run script and put robot into 'auto' mode
+>>> m.run_auto(blinky)
+>>> # upon completion m will return robot to 'disabled'
+```
 
-   * Tank drive takes two arguments. left and right, both are floats and should be decimal numbers between -1 and 1.
-   ```python 
-    # repl example 
-    >>> wally.tankdrive(.5, -.75) # wally will drive left wheel forward at 50% speed and right wheel 75% in reverse
-    ```
-  
-* ### _stop_()
+## timmy = mm.Timer()
 
-   * Stop takes no arguments
-   ```python 
-    # repl example 
-    >>> wally.stop() # wally will stop both his motors
-    ```
-  
-* ### **_All inherited Agent Methods_**()
-
-   * Please see: [Agency](https://github.com/Mechanical-Mustaches/mini_mustache/wiki/Agency)
-
-
-# nemo = Neo(mm.Agent)
-
-
-nemo is our builtin neopixel agent and comes built in with some helper functions and animations
+* timmy the timer helps auto routines wait for periods of time
 
 ## Constructor
 
+### _class mm.Timer_(name: _str_='timmy')
+* the default name is timmy
+* you can give timmy a different name
+* name is never used anywhere, you might was well leave name as timmy
 
-* ### _class agents.Neo_(name: _str_, pin: _int_, num_pix: _int")
-    * _name:_ string used as identifier
-    * _pin:_  the pin number neopixels are connected to
-    * _num_pix:_  number of pixels in the group
+## Methods
+
+### read()
+* takes no arguments
+* reads time in seconds since last reset()
+
+    ```python
+    # repl example
+    >>> timmy.read()  # ask timmy for current time
+    81.22
+    >>> timmy.read()  # ask again
+    91.22             # 10 seconds has elapsed since the last time we called
+    ```
+
+### reset()
+* takes no arguments
+* resets timer to 0
+  * how it works
+  * timmy the timer and little sammy setpoint are the best of friends
+  * when reset() is called, lil_sam comes and stands on the timeline right where timmy currently is
+  * so when read() is called timmy can tell how far from lil_sam he is and returns the distance (time, in seconds)
 
   ```python
-    # example setup
-
-    from agents import neo
-
-    # make the Neo object
-    nemo = neo.Neo(name='nemo', pin=15, num_pix=5)
+  # repl example
+    >>> timmy.reset()  # reset the timer
+    >>> timmy.read()   # ask for current time
+  10.0               # 10 seconds has elapsed since we reset()
   ```
-## Methods
-* ### _fill_(r: _int_, g: _int_, b:_int_)
 
-   * fill will set all pixels to an rgb value
-   * all values should be between 0 and 255
-    
-   ```python 
-  # repl example 
-  >>> nemo.fill(0, 10, 0) # set all pixels to green
-  >>> nemo.fill(0, 0, 10) # set all pixels to blue
-  >>> nemo.fill(0, 10, 4) # set all pixels to pink
+### wait(seconds: float)
+* handles read() and reset() under the hood
+* when called the first time (no current running timer), it will return False
+* the same call will continue returning False until the original argued time has elapsed
+
+    ```python
+    # repl example
+    # we will assume all calls last over a period of 10 seconds
+    >>> timmy.wait(10) 
+    False
+    >>> timmy.wait(10) 
+    False
+    >>> timmy.wait(10) 
+    False
+    >>> timmy.wait(10) 
+    False
+    >>> timmy.wait(10) 
+    False
+    >>> timmy.wait(10) 
+    True                 # 10 seconds has elapsed since the first call
     ```
-
-* ### _sleep_()
-
-   * sleep takes no arguments
-   * sets nemo state to ```'sleeping'```
-    ```python 
-  # repl example 
-  >>> nemo.sleep() # will turn off all pixels and discontinue any animations
-    ```
-
-* ### _rainbow_()
-
-   * rainbow takes no arguments
-   * sets nemo state to ```'rainbowing'```
-   * is an animation so will only be played in a robot state that calls _check_ function (teleop or disabled)
-    ```python 
-  # repl example 
-  >>> nemo.rainbow() # begins rainbow animation
-    ```
-  
-* ### _knightride_()
-  
-   * knightride can be called with no arguments
-   * can also be called with optional keyword arguments
-   * sets nemo state to ```'knightriding'```
-   * is an animation so will only be played in a robot state that calls _check_ function
-
-   ```python 
-  # repl example 
-  >>>  # begin knightrider animation with default speed and color
-  >>> nemo.knightride() 
-  >>> # begin knightrider animation with green color and default speed
-  >>> # take note that color is passed as a tuple
-  >>> nemo.knightride(color=(0, 10, 0))
-  >>> # begin knightrider animation with speed of .5 seconds and default color
-  >>> nemo.knightride(speed=.5)
-  >>> # begin knightrider animation with speed of .5 seconds and green color
-  >>> nemo.knightride(color=(0, 10, 0), speed=.5)
-    ```
-
-
-* ### _scroll_()
-  
-   * scroll can be called with no arguments
-   * can also be called with optional keyword arguments
-   * sets nemo state to ```'scrolling'```
-   * is an animation so will only be played in a robot state that calls _check_ function
-
-   ```python 
-  # repl example 
-  >>>  # begin scroll animation with default speed and color
-  >>> nemo.scroll() 
-  >>> # begin scroll animation with green color and default speed
-  >>> # take note that color is passed as a tuple
-  >>> nemo.scroll(color=(0, 10, 0))
-  >>> # begin scroll animation with speed of .5 seconds and default color
-  >>> nemo.scroll(speed=.5)
-  >>> # begin scroll animation with speed of .5 seconds and green color
-  >>> nemo.scroll(color=(0, 10, 0), speed=.5)
-    ```
-
-
-  
-* ### **_All inherited Agent Methods_**()
-
-   * Please see: [Agency](https://github.com/Mechanical-Mustaches/mini_mustache/wiki/Agency)
-
-
-
