@@ -37,7 +37,7 @@ wally is our wheels agent [...]
             }
 
     # make the Wheels object
-    from agent import wheels
+    from agents import wheels
     wally = wheels.Wheels(name='wally', lefty=lefty_dict, righty=righty_dict)
         
 ## Methods
